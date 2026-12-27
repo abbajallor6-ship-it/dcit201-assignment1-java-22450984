@@ -1,26 +1,25 @@
-﻿# DCIT 201 Assignment 1 - Object-Oriented Programming Principles in Java
+# DCIT 201 Assignment 1 - OOP in Java
 
 - **Name:** Atiku Kausar Osman
 - **Student ID:** 22450984
-- **Repository:** https://github.com/abbajallor6-ship-it/dcit201-assignment1-java-22450984
+- **GitHub:** https://github.com/abbajallor6-ship-it/dcit201-assignment1-java-22450984
 
-## How to Run Each Question
-- Q1: `cd q1-encapsulation && javac *.java && java WalletTest`
-- Q2: `cd q2-inheritance && javac *.java && java VehicleTest`
-- Q3: `cd q3-polymorphism && javac *.java && java PayrollTest`
-- Q4: `cd q4-abstraction && javac *.java && java NotificationTest`
+- **Q1:** `cd q1-encapsulation && javac *.java && java WalletTest`
+- **Q2:** `cd q2-inheritance && javac *.java && java VehicleTest`
+- **Q3:** `cd q3-polymorphism && javac *.java && java PayrollTest`
+- **Q4:** `cd q4-abstraction && javac *.java && java NotificationTest`
 
-## Outputs
-- Q1: Valid/invalid deposit, wrong PIN, transfer, daily limit, PIN change, invalid phone caught, final balances printed.
-- Q2: Trotro (GHS 19.00), Taxi (GHS 48.00), IntercityBus (GHS 55.00), VipBus (GHS 90.00) for 20 km.
-- Q3: Dr. Mensah (6500.00), Efua Addo (6387.50), Yaw Osei (4100.00), Intern (1200.00); Total: GHS 18187.50; Bonuses: 650.00 and 975.00.
-- Q4: SMS, Email, Push, invalid recipient failure, total cost (GHS 0.15), and scheduled notifications.
+## Test Outputs
+- **Q1:** Tested invalid deposits, wrong PIN, valid withdrawal, transfer between Ama and Kwame, daily limit check, PIN change, and invalid phone number rejection. Final balances and transaction counts printed correctly.
+- **Q2:** 20km fares printed as Trotro (GHS 19.00), Taxi (GHS 48.00), IntercityBus (GHS 55.00), and VipBus (GHS 90.00).
+- **Q3:** Dr. Mensah (GHS 6500.00), Efua Addo (GHS 6387.50), Yaw Osei (GHS 4100.00), and Intern (GHS 1200.00), giving a total payroll of GHS 18187.50. Bonuses printed as GHS 650.00 (10%) and GHS 975.00 (15%).
+- **Q4:** Sent SMS, Email, and Push notifications, caught an invalid email recipient, printed total cost (GHS 0.15), and showed scheduled notifications for 2026-12-28.
 
-## Question Notes
-- **Q1 (Encapsulation):** No `setBalance()` or `getPin()` prevents bypassing validation/limits and exposing credentials. Public `balance` allows arbitrary modification and corrupted transaction counts.
-- **Q2 (Inheritance):** `Vehicle` -> `Trotro`, `Taxi`, `IntercityBus` -> `VipBus`. Overriding `final` `getRegistrationNumber()` causes a compiler error because `final` methods cannot be overridden.
-- **Q3 (Polymorphism):** Overloaded `calculateBonus` is compile-time polymorphism; `calculatePay()` and `getRole()` via `Employee[]` are run-time polymorphism (dynamic dispatch).
-- **Q4 (Abstraction):** `new Notification(...)` fails because abstract classes cannot be instantiated. `Notification` is an abstract class (shared state + `send()`), while `Schedulable` is an interface (optional scheduling capability).
+## Short Notes
+- **Q1 (Encapsulation):** Leaving out `setBalance()` and `getPin()` makes sure nobody can jump straight to changing a wallet balance or reading a user's PIN. If `balance` were public, any code could overwrite it directly without checking the daily limit or updating the transaction count.
+- **Q2 (Inheritance):** The hierarchy goes `Vehicle` -> `Trotro`, `Taxi`, and `IntercityBus` -> `VipBus`. Trying to override `getRegistrationNumber()` fails to compile because it is marked `final`, which makes sense since a vehicle's registration number shouldn't be changed once it's registered.
+- **Q3 (Polymorphism):** `calculateBonus` is overloaded (decided at compile time based on the parameters), while `calculatePay()` and `getRole()` are overridden and resolved at runtime when looping through the `Employee[]` array.
+- **Q4 (Abstraction):** Trying to instantiate `new Notification(...)` directly won't compile since it's abstract. I used an abstract class for `Notification` because the subclasses share state and must implement `send()`, while `Schedulable` is an interface since only some notifications need scheduling.
 
-## AI Usage Statement
-Used an AI assistant to draft structure, explain compiler diagnostics, and verify submission steps; code was tested and reviewed manually.
+## AI Usage
+I used an AI assistant to help sort out compiler and Git errors in VS Code and double-check my submission steps. I compiled, ran and verified all four programs myself.
